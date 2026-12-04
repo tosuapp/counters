@@ -9,8 +9,8 @@
 | Compatible with | tosu |
 | Size | Horizontal: 444 × 360 · Compact: 324 × 500 · Classic: 364 × 500 |
 
-![Horizontal](https://raw.githubusercontent.com/pqnvzx/osekai-medal-hunt/main/docs/horizontal.png)
+![Horizontal](https://raw.githubusercontent.com/pqnvzx/osekai-medal-hunt/main/docs/horizontal-preview.png)
 
-![Compact](https://raw.githubusercontent.com/pqnvzx/osekai-medal-hunt/main/docs/compact.png)
+![Compact](https://raw.githubusercontent.com/pqnvzx/osekai-medal-hunt/main/docs/compact-preview.png)
 
-![Classic](https://raw.githubusercontent.com/pqnvzx/osekai-medal-hunt/main/docs/classic.png)
+![Classic](https://raw.githubusercontent.com/pqnvzx/osekai-medal-hunt/main/docs/classic-preview.png)
