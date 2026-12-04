@@ -1,0 +1,127 @@
+/* Shared card styles. System fonts keep the overlay self-contained. */
+:root {
+  color-scheme: dark;
+  --accent: #eda4cf;
+  --muted: #b7a5b4;
+  --card-width: 340px;
+  --medal-size: 64px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  padding: 12px;
+  overflow: hidden;
+  background: transparent;
+  color: #fff4fb;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+.card {
+  width: var(--card-width);
+  transform-origin: top left;
+  overflow: hidden;
+  border: 1px solid #ffc9ea18;
+  border-radius: 10px;
+  background: linear-gradient(120deg, #302431f5, #201e28f5);
+  box-shadow: 0 2px 6px #08041035;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  background: #ffffff04;
+  font-size: 10px;
+  color: var(--muted);
+}
+.brand { display: flex; align-items: center; gap: 4px; color: var(--accent); }
+.brand b { color: #fff4fb; font-size: 12px; font-weight: 600; }
+.brand > span { display: none; }
+#user { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#total { margin-left: auto; white-space: nowrap; font-size: 12px; font-weight: 600; color: #fff4fb; }
+.hero { display: flex; align-items: flex-start; gap: 10px; padding: 10px; }
+.art { position: relative; flex-shrink: 0; display: grid; place-items: center; width: var(--medal-size); height: calc(var(--medal-size) + 4px); }
+.halo { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, #ec8ac320, transparent 70%); }
+.art img { width: 100%; height: 100%; object-fit: contain; z-index: 1; }
+.art > span { font-size: 40px; color: var(--accent); z-index: 1; }
+.detail { flex: 1; min-width: 0; }
+.eyebrow { display: none; }
+.title-row { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 7px; margin-bottom: 5px; }
+h1 { margin: 0; font-size: 17px; line-height: 1.15; font-weight: 600; overflow-wrap: anywhere; }
+#position { color: var(--accent); font-size: 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#description { margin: 0; color: #ddccda; font-size: 12px; line-height: 1.4; white-space: normal; overflow-wrap: anywhere; }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.tags:not(:has(> :not([hidden]))) { display: none; }
+.tags span { padding: 2px 5px; border: 1px solid #edb4d927; border-radius: 4px; color: #e5c4db; font-size: 10px; line-height: 1.2; }
+#lazer { color: #d2c9ff; border-color: #b9b2f833; }
+footer { padding: 7px 10px; background: #130f1b35; }
+.category { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; }
+.category > div { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.category strong { font-weight: 600; }
+#subcategory { color: var(--muted); font-size: 10px; }
+#count { color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.track { height: 3px; border-radius: 3px; background: #ffffff12; margin: 6px 0; }
+.track > div { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #bd79d9, #f4a1cf); transition: width 400ms ease; }
+.bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; font-size: 10px; color: var(--muted); }
+#categorySummary:empty { display: none; }
+#error { margin: 0; padding: 0 10px 8px; color: #ffc0d8; font-size: 11px; line-height: 1.4; }
+#error:empty { display: none; }
+
+/* Compact is the narrowest card; Classic gives the medal more room. */
+body[data-layout="compact"] { --card-width: 300px; --medal-size: 44px; }
+body[data-layout="classic"] { --card-width: 340px; --medal-size: 72px; }
+body[data-layout="wide"] { --card-width: 420px; --medal-size: 48px; }
+body[data-layout="wide"] .hero { align-items: center; }
+
+.enter { animation: slide 250ms ease both; }
+@keyframes slide {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+body.still * { animation: none !important; transition: none !important; }
+
+/* Overlay controls appear only during interaction and take no layout space. */
+.card { position: relative; }
+#navigation {
+  position: absolute;
+  right: 8px;
+  top: 35px;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+.card:hover #navigation, #navigation:focus-within {
+  opacity: 1;
+  pointer-events: auto;
+}
+#navigation button, #navigation a {
+  width: 28px;
+  height: 24px;
+  border: 1px solid #e8acd94d;
+  border-radius: 5px;
+  color: #fff4fb;
+  background: #312331;
+  cursor: pointer;
+  font-size: 15px;
+}
+#navigation button:disabled { opacity: 0.4; cursor: default; }
+#navigation button:focus-visible, #navigation a:focus-visible { outline: 2px solid var(--accent); }
+
+#navigation a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  padding: 0 7px;
+  text-decoration: none;
+  font-size: 11px;
+}
+
+#maps-feedback { padding: 0 10px 8px; font-size: 11px; color: var(--muted); }
+#maps-status { margin: 0; }
+#maps-url { box-sizing: border-box; width: 100%; margin-top: 5px; color: #fff4fb; background: #312331; border: 1px solid #e8acd94d; padding: 4px; }

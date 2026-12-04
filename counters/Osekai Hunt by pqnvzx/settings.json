@@ -1,0 +1,86 @@
+[
+  {
+    "uniqueID": "userId",
+    "type": "number",
+    "title": "osu! user ID",
+    "description": "Your numeric osu! profile ID. Example: osu.ppy.sh/users/12345 \u2192 12345. No login or API key required.",
+    "value": 0
+  },
+  {
+    "uniqueID": "category",
+    "type": "options",
+    "title": "Medal category",
+    "description": "Osekai order: game mode, Ordering, ID. Earned medals are skipped.",
+    "options": [
+      "All",
+      "Hush-Hush",
+      "Hush-Hush (Expert)",
+      "Beatmap Packs",
+      "Mod Introduction",
+      "Beatmap Spotlights",
+      "Beatmap Challenge Packs",
+      "Skill & Dedication"
+    ],
+    "value": "Hush-Hush"
+  },
+  {
+    "uniqueID": "subcategory",
+    "type": "options",
+    "title": "Subcategory / game mode",
+    "description": "All subcategories includes the entire category. All Mode includes universal medals only.",
+    "options": [
+      "All subcategories",
+      "All Mode",
+      "osu!",
+      "Taiko",
+      "Catch",
+      "Mania"
+    ],
+    "value": "All subcategories"
+  },
+  {
+    "uniqueID": "layout",
+    "type": "options",
+    "title": "Layout",
+    "description": "Classic: 364 x 500. Compact: 324 x 500. Horizontal: 444 x 340. Automatically scales to fit the source.",
+    "options": [
+      "Classic",
+      "Compact",
+      "Horizontal"
+    ],
+    "value": "Compact"
+  },
+  {
+    "uniqueID": "solutionText",
+    "type": "options",
+    "title": "Solution text",
+    "description": "Short: all requirements in one compact paragraph. Full: preserve paragraph breaks. Hidden: hide text. No restrictions are removed in Short mode.",
+    "options": [
+      "Short",
+      "Full",
+      "Hidden"
+    ],
+    "value": "Short"
+  },
+  {
+    "uniqueID": "animations",
+    "type": "checkbox",
+    "title": "Animations",
+    "description": "Animate medal changes and progress updates.",
+    "value": true
+  },
+  {
+    "uniqueID": "selectedMedalId",
+    "type": "number",
+    "title": "Selected medal ID",
+    "description": "Managed by the arrows and shortcuts. Set to 0 to return to the first unearned medal.",
+    "value": 0
+  },
+  {
+    "uniqueID": "navigationButtons",
+    "type": "checkbox",
+    "title": "Controls on hover",
+    "description": "Show Maps, Previous and Next when hovering or using OBS Interact. Shortcuts work while this page has focus.",
+    "value": true
+  }
+]
