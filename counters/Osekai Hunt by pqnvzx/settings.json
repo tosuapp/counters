@@ -28,26 +28,15 @@
     "type": "options",
     "title": "Subcategory / game mode",
     "description": "All subcategories includes the entire category. All Mode includes universal medals only.",
-    "options": [
-      "All subcategories",
-      "All Mode",
-      "osu!",
-      "Taiko",
-      "Catch",
-      "Mania"
-    ],
+    "options": ["All subcategories", "All Mode", "osu!", "Taiko", "Catch", "Mania"],
     "value": "All subcategories"
   },
   {
     "uniqueID": "layout",
     "type": "options",
     "title": "Layout",
-    "description": "Classic: 364 x 500. Compact: 324 x 500. Horizontal: 444 x 340. Automatically scales to fit the source.",
-    "options": [
-      "Classic",
-      "Compact",
-      "Horizontal"
-    ],
+    "description": "Classic: 364 x 500. Compact: 324 x 500. Horizontal: 444 x 360. Automatically scales to fit the source.",
+    "options": ["Classic", "Compact", "Horizontal"],
     "value": "Compact"
   },
   {
@@ -55,11 +44,7 @@
     "type": "options",
     "title": "Solution text",
     "description": "Short: all requirements in one compact paragraph. Full: preserve paragraph breaks. Hidden: hide text. No restrictions are removed in Short mode.",
-    "options": [
-      "Short",
-      "Full",
-      "Hidden"
-    ],
+    "options": ["Short", "Full", "Hidden"],
     "value": "Short"
   },
   {

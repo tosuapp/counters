@@ -1,12 +1,10 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>
-      Osekai Hunt
-    </title>
-    <link rel="stylesheet" href="style.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Osekai Hunt</title>
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <main class="card">
@@ -14,20 +12,17 @@
         <span class="brand">
           ✧
           <b>osekai</b>
-          <span>medal hunt</span>
         </span>
         <span id="user">connecting</span>
         <span id="total">medals: —/—</span>
       </header>
       <section id="hero" class="hero">
         <div class="art">
-          <div class="halo">
-          </div>
-          <img id="image" alt="" hidden>
+          <div class="halo"></div>
+          <img id="image" alt="" hidden />
           <span id="symbol">✧</span>
         </div>
         <div class="detail">
-          <span class="eyebrow" id="label">CURRENT TARGET</span>
           <div class="title-row">
             <h1 id="name">Osekai Hunt</h1>
             <span id="position" hidden></span>
@@ -57,16 +52,31 @@
         </div>
       </footer>
       <nav id="navigation" aria-label="Medal navigation">
-        <a id="maps" target="_blank" rel="noopener noreferrer" title="Open suggested beatmaps on Osekai" hidden>Maps ↗</a>
-        <button id="previous" type="button" title="Previous · Ctrl+Alt+P" aria-label="Previous unearned medal">←</button>
-        <button id="next" type="button" title="Next · Ctrl+Alt+N" aria-label="Next unearned medal">→</button>
+        <a
+          id="maps"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Open suggested beatmaps on Osekai"
+          hidden
+          >Maps ↗</a
+        >
+        <button
+          id="previous"
+          type="button"
+          title="Previous · Ctrl+Alt+P"
+          aria-label="Previous unearned medal"
+        >
+          ←
+        </button>
+        <button id="next" type="button" title="Next · Ctrl+Alt+N" aria-label="Next unearned medal">
+          →
+        </button>
       </nav>
       <div id="maps-feedback" hidden>
         <p id="maps-status" role="status"></p>
-        <input id="maps-url" type="text" readonly aria-label="Suggested maps URL" hidden>
+        <input id="maps-url" type="text" readonly aria-label="Suggested maps URL" hidden />
       </div>
       <p id="error" role="status"></p>
-      <span id="sync" hidden></span>
     </main>
     <script type="module" src="app.js"></script>
   </body>

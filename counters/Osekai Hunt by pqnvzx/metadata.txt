@@ -1,6 +1,6 @@
 Name: Osekai Hunt
 Author: pqnvzx
-Version: 2.0.3
+Version: 2.0.4
 Resolution: 444x360
 Usecase: obs-overlay
 CompatibleWith: tosu
