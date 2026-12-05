@@ -16,6 +16,7 @@ const refreshInterval = PROFILE_TTL;
 const expiryInterval = 60 * 60000;
 let settings = {
   userId: 0,
+  backgroundTransparency: 4,
   category: 'Hush-Hush',
   subcategory: 'All subcategories',
   layout: 'Compact',
@@ -89,6 +90,15 @@ function updateArtwork(medal) {
 }
 
 function render() {
+  const value = Number(settings.backgroundTransparency ?? 4);
+  const transparency = Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : 4;
+  // Preserve the original F5 alpha exactly at the default setting.
+  const alpha = transparency <= 4
+    ? 1 - (transparency / 4) * (10 / 255)
+    : (245 / 255) * ((100 - transparency) / 96);
+  document.body.style.setProperty('--background-alpha', alpha);
+  document.body.style.setProperty('--decoration-opacity', alpha / (245 / 255));
+  document.body.classList.toggle('text-only', transparency === 100);
   const ready = profile && Date.now() - lastSync < expiryInterval;
   const mode = modeValues[settings.subcategory] || 'any';
   selection = ready

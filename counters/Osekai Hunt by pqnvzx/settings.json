@@ -28,7 +28,14 @@
     "type": "options",
     "title": "Subcategory / game mode",
     "description": "All subcategories includes the entire category. All Mode includes universal medals only.",
-    "options": ["All subcategories", "All Mode", "osu!", "Taiko", "Catch", "Mania"],
+    "options": [
+      "All subcategories",
+      "All Mode",
+      "osu!",
+      "Taiko",
+      "Catch",
+      "Mania"
+    ],
     "value": "All subcategories"
   },
   {
@@ -36,7 +43,11 @@
     "type": "options",
     "title": "Layout",
     "description": "Use a 444 x 500 OBS source for every layout. The card stays small; unused space is transparent. Long solutions scroll in Interact.",
-    "options": ["Classic", "Compact", "Horizontal"],
+    "options": [
+      "Classic",
+      "Compact",
+      "Horizontal"
+    ],
     "value": "Compact"
   },
   {
@@ -44,7 +55,11 @@
     "type": "options",
     "title": "Solution text",
     "description": "Short: all requirements in one compact paragraph. Full: preserve paragraph breaks. Hidden: hide text. No restrictions are removed in Short mode.",
-    "options": ["Short", "Full", "Hidden"],
+    "options": [
+      "Short",
+      "Full",
+      "Hidden"
+    ],
     "value": "Short"
   },
   {
@@ -67,5 +82,12 @@
     "title": "Controls on hover",
     "description": "Show Maps, Previous and Next when hovering or using OBS Interact. Shortcuts work while this page has focus.",
     "value": true
+  },
+  {
+    "uniqueID": "backgroundTransparency",
+    "type": "number",
+    "title": "Background transparency (0–100)",
+    "description": "0 = opaque background; 100 = text only. Default: 4, matching the original background (approximately 4% transparent). Values outside 0–100 are clamped.",
+    "value": 4
   }
 ]

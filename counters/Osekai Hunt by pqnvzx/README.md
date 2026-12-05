@@ -14,3 +14,7 @@
 ![Compact](https://raw.githubusercontent.com/pqnvzx/osekai-medal-hunt/main/docs/compact-preview.png)
 
 ![Classic](https://raw.githubusercontent.com/pqnvzx/osekai-medal-hunt/main/docs/classic-preview.png)
+
+## Background transparency
+
+Set **Background transparency (0–100)** in tosu Settings. **0** makes the background opaque; **100** shows text only, hiding medal artwork and the progress bar. Text and Interact controls remain available. **4** is the default and preserves the original background (approximately 4% transparency). All layouts support this setting. Older saved settings automatically use 4.

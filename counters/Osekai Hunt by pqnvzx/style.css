@@ -1,6 +1,8 @@
 /* Shared card styles. System fonts keep the overlay self-contained. */
 :root {
   color-scheme: dark;
+  --background-alpha: 0.9607843137;
+  --decoration-opacity: 1;
   --accent: #eda4cf;
   --muted: #b7a5b4;
   --card-width: 340px;
@@ -27,17 +29,17 @@ body {
   flex-direction: column;
   transform-origin: top left;
   overflow: hidden;
-  border: 1px solid #ffc9ea18;
+  border: 1px solid rgb(255 201 234 / calc(0.094118 * var(--decoration-opacity)));
   border-radius: 10px;
-  background: linear-gradient(120deg, #302431f5, #201e28f5);
-  box-shadow: 0 2px 6px #08041035;
+  background: linear-gradient(120deg, rgb(48 36 49 / var(--background-alpha)), rgb(32 30 40 / var(--background-alpha)));
+  box-shadow: 0 2px 6px rgb(8 4 16 / calc(0.207843 * var(--decoration-opacity)));
 }
 header {
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 7px 10px;
-  background: #ffffff04;
+  background: rgb(255 255 255 / calc(0.015686 * var(--decoration-opacity)));
   font-size: 10px;
   color: var(--muted);
 }
@@ -155,7 +157,7 @@ h1 {
 }
 footer {
   padding: 7px 10px;
-  background: #130f1b35;
+  background: rgb(19 15 27 / calc(0.207843 * var(--decoration-opacity)));
 }
 .category {
   display: flex;
@@ -331,4 +333,17 @@ footer,
 #error,
 #maps-feedback {
   flex-shrink: 0;
+}
+
+/* At 100 only text remains; controls still work in Interact. */
+body.text-only .art,
+body.text-only .track {
+  display: none;
+}
+body.text-only .tags span,
+body.text-only #navigation button,
+body.text-only #navigation a,
+body.text-only #maps-url {
+  background: transparent;
+  border-color: transparent;
 }
