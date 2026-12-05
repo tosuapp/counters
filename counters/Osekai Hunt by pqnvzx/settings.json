@@ -1,0 +1,93 @@
+[
+  {
+    "uniqueID": "userId",
+    "type": "number",
+    "title": "osu! user ID",
+    "description": "0: detect the logged-in osu! account through tosu. Enter a numeric profile ID to track a specific account. No login or API key required.",
+    "value": 0
+  },
+  {
+    "uniqueID": "category",
+    "type": "options",
+    "title": "Medal category",
+    "description": "Osekai order: game mode, Ordering, ID. Earned medals are skipped.",
+    "options": [
+      "All",
+      "Hush-Hush",
+      "Hush-Hush (Expert)",
+      "Beatmap Packs",
+      "Mod Introduction",
+      "Beatmap Spotlights",
+      "Beatmap Challenge Packs",
+      "Skill & Dedication"
+    ],
+    "value": "Hush-Hush"
+  },
+  {
+    "uniqueID": "subcategory",
+    "type": "options",
+    "title": "Subcategory / game mode",
+    "description": "All subcategories includes the entire category. All Mode includes universal medals only.",
+    "options": [
+      "All subcategories",
+      "All Mode",
+      "osu!",
+      "Taiko",
+      "Catch",
+      "Mania"
+    ],
+    "value": "All subcategories"
+  },
+  {
+    "uniqueID": "layout",
+    "type": "options",
+    "title": "Layout",
+    "description": "Use a 444 x 500 OBS source for every layout. The card stays small; unused space is transparent. Long solutions scroll in Interact.",
+    "options": [
+      "Classic",
+      "Compact",
+      "Horizontal"
+    ],
+    "value": "Compact"
+  },
+  {
+    "uniqueID": "solutionText",
+    "type": "options",
+    "title": "Solution text",
+    "description": "Short: all requirements in one compact paragraph. Full: preserve paragraph breaks. Hidden: hide text. No restrictions are removed in Short mode.",
+    "options": [
+      "Short",
+      "Full",
+      "Hidden"
+    ],
+    "value": "Short"
+  },
+  {
+    "uniqueID": "animations",
+    "type": "checkbox",
+    "title": "Animations",
+    "description": "Animate medal changes and progress updates.",
+    "value": true
+  },
+  {
+    "uniqueID": "selectedMedalId",
+    "type": "number",
+    "title": "Selected medal ID",
+    "description": "Managed by the arrows and shortcuts. Set to 0 to return to the first unearned medal.",
+    "value": 0
+  },
+  {
+    "uniqueID": "navigationButtons",
+    "type": "checkbox",
+    "title": "Controls on hover",
+    "description": "Show Maps, Previous and Next when hovering or using OBS Interact. Shortcuts work while this page has focus.",
+    "value": true
+  },
+  {
+    "uniqueID": "backgroundTransparency",
+    "type": "number",
+    "title": "Background transparency (0–100)",
+    "description": "0 = opaque background; 100 = text only. Default: 4, matching the original background (approximately 4% transparent). Values outside 0–100 are clamped.",
+    "value": 4
+  }
+]
