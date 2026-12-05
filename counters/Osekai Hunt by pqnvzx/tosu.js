@@ -1,5 +1,3 @@
-// Only the command socket is needed. This overlay never subscribes to game
-// state or /websocket/v2, so no high-frequency game payload is requested.
 export function connectSettings(onSettings, onStatus) {
   const folder =
     window.COUNTER_PATH ||
@@ -16,8 +14,6 @@ export function connectSettings(onSettings, onStatus) {
     socket.onopen = () => {
       retryDelay = 1000;
       onStatus('');
-      // No game fields are used; the commands endpoint has no state stream.
-      socket.send(`applyFilters:${JSON.stringify([])}`);
       socket.send(`getSettings:${encodeURIComponent(folder)}`);
     };
     socket.onmessage = (event) => {

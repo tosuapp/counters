@@ -7,7 +7,7 @@
 | --- | --- |
 | For | OBS overlay |
 | Compatible with | tosu |
-| Size | Horizontal: 444 × 360 · Compact: 324 × 500 · Classic: 364 × 500 |
+| Size | 444 × 500 for every layout |
 
 ![Horizontal](https://raw.githubusercontent.com/pqnvzx/osekai-medal-hunt/main/docs/horizontal-preview.png)
 

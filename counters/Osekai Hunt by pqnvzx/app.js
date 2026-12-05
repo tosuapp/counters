@@ -1,5 +1,6 @@
-import { parseProfile, selectMedal } from './medals.js';
+import { selectMedal } from './medals.js';
 import { connectSettings } from './tosu.js';
+import { getProfile, PROFILE_TTL } from './osekai.js';
 
 const element = (id) => document.getElementById(id);
 const modeValues = {
@@ -11,8 +12,8 @@ const modeValues = {
   Mania: 'mania'
 };
 const layoutValues = { Classic: 'classic', Compact: 'compact', Horizontal: 'wide' };
-const refreshInterval = 60000;
-const expiryInterval = 15 * 60000;
+const refreshInterval = PROFILE_TTL;
+const expiryInterval = 60 * 60000;
 let settings = {
   userId: 0,
   category: 'Hush-Hush',
@@ -33,6 +34,15 @@ let fetchController = null;
 let refreshTimer = null;
 let saving = false;
 let generation = 0;
+let detectedUserId = 0;
+let accountTimer;
+let accountController;
+let watchingAccount = false;
+let stopped = false;
+
+function currentUserId() {
+  return Number(settings.userId) || detectedUserId;
+}
 
 function fitCard() {
   const card = document.querySelector('.card');
@@ -71,7 +81,7 @@ function updateArtwork(medal) {
       image.hidden = false;
       element('symbol').hidden = true;
     };
-    image.src = `./assets/medals/${encodeURIComponent(medal.image)}`;
+    image.src = `https://inex.osekai.net/assets/medals/web/${encodeURIComponent(medal.image)}`;
   }
   element('hero').classList.remove('enter');
   void element('hero').offsetWidth;
@@ -117,7 +127,7 @@ function render() {
     : '';
   const fullSolution = medal ? plainSolution(medal.requirement) : '';
   element('description').textContent = !ready
-    ? 'Enter your numeric osu! user ID in tosu settings.'
+    ? 'Open osu! with tosu running, or set a user ID in tosu settings.'
     : medal
       ? fullSolution
       : selection.groupTotal
@@ -147,10 +157,10 @@ async function loadProfile() {
   clearTimeout(refreshTimer);
   fetchController?.abort();
   const requestGeneration = ++generation;
-  const userId = Number(settings.userId);
+  const userId = currentUserId();
   if (!Number.isSafeInteger(userId) || userId < 1) {
     profile = null;
-    profileError = 'Set osu! user ID in tosu settings to begin.';
+    profileError = 'Waiting for an osu! account. You can also set a user ID in tosu settings.';
     render();
     return;
   }
@@ -158,15 +168,10 @@ async function loadProfile() {
   const controller = fetchController;
   const timeout = setTimeout(() => controller.abort(), 20000);
   try {
-    const response = await fetch(`https://inex.osekai.net/api/profiles/${userId}/osu`, {
-      credentials: 'omit',
-      signal: controller.signal
-    });
-    if (!response.ok) throw new Error(`Osekai returned HTTP ${response.status}.`);
-    const nextProfile = parseProfile(await response.json(), userId);
+    const result = await getProfile(userId, controller.signal);
     if (requestGeneration !== generation) return;
-    profile = nextProfile;
-    lastSync = Date.now();
+    profile = result.profile;
+    lastSync = result.savedAt;
     profileError = '';
   } catch (error) {
     if (requestGeneration !== generation) return;
@@ -177,7 +182,10 @@ async function loadProfile() {
     if (requestGeneration === generation) {
       fetchController = null;
       render();
-      refreshTimer = setTimeout(loadProfile, refreshInterval);
+      const delay = profileError
+        ? refreshInterval
+        : Math.max(1000, lastSync + refreshInterval - Date.now());
+      refreshTimer = setTimeout(loadProfile, delay);
     }
   }
 }
@@ -186,6 +194,10 @@ const connection = connectSettings(
   (nextSettings) => {
     const previousUser = Number(settings.userId);
     settings = { ...settings, ...nextSettings };
+    if (!watchingAccount) {
+      watchingAccount = true;
+      watchAccount();
+    }
     if (previousUser !== Number(settings.userId)) {
       profile = null;
       lastSync = 0;
@@ -211,13 +223,13 @@ async function navigate(direction) {
     selection.medal.id,
     direction
   );
-  const userId = settings.userId;
+  const userId = currentUserId();
   const category = settings.category;
   saving = true;
   render();
   try {
     await connection.saveTarget(next.medal.id);
-    if (settings.userId === userId && settings.category === category)
+    if (currentUserId() === userId && settings.category === category)
       settings.selectedMedalId = next.medal.id;
     settingsError = '';
   } catch (error) {
@@ -277,9 +289,36 @@ document.addEventListener('keydown', (event) => {
   navigate(event.code === 'KeyP' ? -1 : 1);
 });
 window.addEventListener('pagehide', () => {
+  stopped = true;
   generation++;
   fetchController?.abort();
   clearTimeout(refreshTimer);
   clearTimeout(mapsFeedbackTimer);
+  clearTimeout(accountTimer);
+  accountController?.abort();
 });
 render();
+
+// Poll a local snapshot rather than opening a second state-stream socket.
+async function watchAccount() {
+  if (Number(settings.userId) === 0) {
+    accountController = new AbortController();
+    const timeout = setTimeout(() => accountController.abort(), 5000);
+    let id = 0;
+    try {
+      const response = await fetch('/json/v2', { signal: accountController.signal });
+      if (response.ok) id = Number((await response.json()).profile?.id) || 0;
+    } catch {
+      // tosu has no profile when osu! is closed or disconnected.
+    } finally {
+      clearTimeout(timeout);
+    }
+    if (!stopped && Number(settings.userId) === 0 && id !== detectedUserId) {
+      detectedUserId = id;
+      profile = null;
+      lastSync = 0;
+      loadProfile();
+    }
+  }
+  if (!stopped) accountTimer = setTimeout(watchAccount, 10000);
+}

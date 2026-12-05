@@ -22,6 +22,9 @@ body {
 }
 .card {
   width: var(--card-width);
+  max-height: 476px;
+  display: flex;
+  flex-direction: column;
   transform-origin: top left;
   overflow: hidden;
   border: 1px solid #ffc9ea18;
@@ -63,6 +66,10 @@ header {
   color: #fff4fb;
 }
 .hero {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #b7a5b4 transparent;
   display: flex;
   align-items: flex-start;
   gap: 10px;
@@ -316,4 +323,12 @@ body.still * {
   background: #312331;
   border: 1px solid #e8acd94d;
   padding: 4px;
+}
+
+/* Keep progress and messages visible when a long solution scrolls. */
+header,
+footer,
+#error,
+#maps-feedback {
+  flex-shrink: 0;
 }

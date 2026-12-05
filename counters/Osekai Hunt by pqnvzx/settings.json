@@ -3,7 +3,7 @@
     "uniqueID": "userId",
     "type": "number",
     "title": "osu! user ID",
-    "description": "Your numeric osu! profile ID. Example: osu.ppy.sh/users/12345 \u2192 12345. No login or API key required.",
+    "description": "0: detect the logged-in osu! account through tosu. Enter a numeric profile ID to track a specific account. No login or API key required.",
     "value": 0
   },
   {
@@ -35,7 +35,7 @@
     "uniqueID": "layout",
     "type": "options",
     "title": "Layout",
-    "description": "Classic: 364 x 500. Compact: 324 x 500. Horizontal: 444 x 360. Automatically scales to fit the source.",
+    "description": "Use a 444 x 500 OBS source for every layout. The card stays small; unused space is transparent. Long solutions scroll in Interact.",
     "options": ["Classic", "Compact", "Horizontal"],
     "value": "Compact"
   },
